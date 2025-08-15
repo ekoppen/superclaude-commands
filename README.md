@@ -1,15 +1,25 @@
 # SuperClaude Custom Commands
 
+[![Validate Commands](https://github.com/ekoppen/superclaude-commands/actions/workflows/validate.yml/badge.svg)](https://github.com/ekoppen/superclaude-commands/actions/workflows/validate.yml)
+
 Custom commands voor Claude Code SuperClaude framework.
 
 ## Installation
 
+### Quick Install
+```bash
+# Clone the repository
+git clone https://github.com/ekoppen/superclaude-commands.git
+cd superclaude-commands
+
+# Run the install script
+./install.sh
+```
+
+### Manual Install
 ```bash
 # Copy commands to Claude directory
 cp -r commands/* ~/.claude/commands/
-
-# Update COMMANDS.md references
-cp COMMANDS-additions.md ~/.claude/
 ```
 
 ## Commands

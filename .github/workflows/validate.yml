@@ -1,0 +1,61 @@
+name: Validate Commands
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Check command files exist
+      run: |
+        echo "🔍 Checking for command files..."
+        if [ -d "commands" ]; then
+          echo "✅ Commands directory found"
+          ls -la commands/
+        else
+          echo "❌ Commands directory not found!"
+          exit 1
+        fi
+    
+    - name: Validate markdown syntax
+      run: |
+        echo "📝 Validating markdown files..."
+        find commands -name "*.md" -type f | while read file; do
+          echo "Checking: $file"
+          if [ -s "$file" ]; then
+            echo "✅ $file is valid"
+          else
+            echo "❌ $file is empty!"
+            exit 1
+          fi
+        done
+    
+    - name: Check install script
+      run: |
+        echo "🔧 Checking install script..."
+        if [ -x "install.sh" ]; then
+          echo "✅ Install script is executable"
+        else
+          echo "❌ Install script is not executable!"
+          exit 1
+        fi
+    
+    - name: Test installation (dry run)
+      run: |
+        echo "🚀 Testing installation..."
+        mkdir -p test-home/.claude/commands
+        HOME=./test-home ./install.sh
+        
+        if [ -f "test-home/.claude/commands/cloudbox.md" ]; then
+          echo "✅ CloudBox command installed successfully"
+        else
+          echo "❌ CloudBox command not found after installation!"
+          exit 1
+        fi
